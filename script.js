@@ -1,11 +1,23 @@
 var cover = document.getElementById("cover");
-var invite = document.getElementById("invite");
+var card = document.getElementById("card");
 var decor = document.getElementById("decor");
 
 cover.addEventListener("click", function () {
   cover.classList.add("hide");
-  invite.classList.add("show");
+  card.classList.add("show");
   decor.classList.add("show");
+});
+
+function flip() {
+  card.classList.toggle("flipped");
+}
+
+card.addEventListener("click", flip);
+card.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    flip();
+  }
 });
 
 function rand(min, max) {
